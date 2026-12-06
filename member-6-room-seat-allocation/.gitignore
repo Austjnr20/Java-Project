@@ -1,0 +1,10 @@
+target/
+**/target/
+.idea/
+nbproject/private/
+*.log
+.env
+.env.*
+!.env.example
+Thumbs.db
+desktop.ini
