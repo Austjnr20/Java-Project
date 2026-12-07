@@ -133,7 +133,7 @@ public class HoDDashboard extends JFrame {
         navHeader.setBorder(new EmptyBorder(15,10,30,10));
         navPanel.add(navHeader);
 
-        String[]options={"Dashoard","Select Department Timetable", "Exam Venues and Seating","Course Units","Department Staff","Department Students","Enter Marks","Messages","My Salary","Dark Mode","Logout"};
+        String[]options={"Dashoard","Select Department Timetable", "Room & Seat Allocation","Course Units","Department Staff","Department Students","Enter Marks","Messages","My Salary","Dark Mode","Logout"};
         for (String option:options){
             JButton button=new JButton(option);
             button.setMaximumSize(new Dimension(180,45));
@@ -202,7 +202,7 @@ public class HoDDashboard extends JFrame {
             case "Select Department Timetable":
                 showPanel("Timetable");
                 break;
-            case "Exam Venues and Seating":
+            case "Room & Seat Allocation":
                 showPanel("Venues");
                 break;
             case "Course Units":
@@ -617,7 +617,7 @@ public class HoDDashboard extends JFrame {
         panel.setBackground(new Color(248,245,237));
         panel.setBorder(new EmptyBorder(25,25,25,25));
 
-        JLabel title=new JLabel("Exam Venues and Seating");
+        JLabel title=new JLabel("Room & Seat Allocation");
         title.setFont(new Font("Times New Roman", Font.BOLD,26));
         title.setForeground(new Color(59,72,136));
 
@@ -739,7 +739,7 @@ public class HoDDashboard extends JFrame {
     private JPanel buildStaffPanel(){
         JButton exportBtn=styledButton("Export to CSV");
         exportBtn.addActionListener(e -> exportTable(staffModel,"department_staff.csv"));
-        staffModel=readOnlyModel(new String[]{"Staff No","Name","Rank","Course Units"});
+        staffModel=readOnlyModel(new String[]{"Staff ID","Name","Rank","Course Units"});
         return buildTablePanel("Department Staff",styledTable(staffModel),exportBtn);
     }
 
